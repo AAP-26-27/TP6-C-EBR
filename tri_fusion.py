@@ -40,22 +40,22 @@ def comparer_generique(e1,e2,cle=None):
         return e1[cle]-e2[cle]
 
 
-def comparer_ids(e1,e2) :
-    """ TODO: Comparer deux jeux à partir de leur champ id_jeu """ 
-    return comparer_generique(e1,e2,id_jeu)
+def comparer_ids(e1, e2):
+    return comparer_generique(e1, e2, "id_jeu")
 
-def comparer_annees(e1,e2) : 
-    """ TODO: Comparer deux jeux à partir de leur champ annee """
-    return comparer_generique(e1,e2,annee)
-    
-def comparer_mois(e1,e2) : 
-    """ TODO: Comparer deux jeux à partir de leur champ mois """
-    return comparer_generique(e1,e2,mois)
 
-def comparer_noms(e1,e2) : 
-    """ TODO: Comparer deux jeux à partir de leur champ nom_jeu """
+def comparer_annees(e1, e2):
+    return comparer_generique(e1, e2, "annee")
+
+
+def comparer_mois(e1, e2):
+    return comparer_generique(e1, e2, "mois")
+
+
+def comparer_noms(e1, e2):
     nom1 = e1["nom_jeu"].lower()
     nom2 = e2["nom_jeu"].lower()
+
     if nom1 < nom2:
         return -1
     elif nom1 > nom2:
@@ -143,29 +143,25 @@ def milieu(cell) :
 
     return lent
 
-def tri_fusion_liste_chainee(tete,fn_comparaison): 
-    """ Tri fusion de listes chainees. Ici, il ne faut plus échanger mais chainer """
-
-    # TODO: rien à faire 
+def tri_fusion_liste_chainee(tete, fn_comparaison):
 
     global nb_affectations_listes
     global nb_comparaisons_listes
 
-    if tete is not None and tete.suivant is not None: 
-        # Au moins deux cellules : on peut trouver un milieu
+    if tete is not None and tete.suivant is not None:
+
         m = milieu(tete)
 
-        # On coupe en deux à partir du milieu
         droite = m.suivant
-        m.suivant = None 
-        nb_affectations_listes += 1 
+        m.suivant = None
+        nb_affectations_listes += 1
 
-        # On trie récursivement chaque liste 
-        gauche = tri_fusion_liste_chainee(tete,fn_comparaison)
-        droite = tri_fusion_liste_chainee(droite,fn_comparaison)
-        # return fusionner_listes_chainees(gauche,droite,fn_comparaison) # version itérative
-        return fusionner_listes_chainees_rec(gauche,droite,fn_comparaison) # version récursive
-    else : 
+        gauche = tri_fusion_liste_chainee(tete, fn_comparaison)
+        droite = tri_fusion_liste_chainee(droite, fn_comparaison)
+
+        return fusionner_listes_chainees(gauche, droite, fn_comparaison)
+
+    else:
         return tete
 
 def fusionner_listes_chainees_rec(cell1,cell2,fn_comparaison):
@@ -239,7 +235,7 @@ def fusionner_listes_chainees(cell1, cell2,fn_comparaison):
             courant.suivant = cell2
             cell2 = cell2.suivant
 
-        nb_affectation += 1
+        nb_affectation_listes += 1
 
 
 
@@ -253,6 +249,7 @@ def fusionner_listes_chainees(cell1, cell2,fn_comparaison):
         courant.suivant = cell2
 
     nb_affectations_listes += 1
+    return tete
    
 
 
